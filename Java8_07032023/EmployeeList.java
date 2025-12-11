@@ -1,13 +1,7 @@
 package com.Java8_07032023;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.DoubleSummaryStatistics;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.Map.Entry;
-import java.util.Optional;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 public class EmployeeList {
@@ -49,7 +43,7 @@ public class EmployeeList {
 		System.out.println("-------------------------------");
 	//4. Get the details of highest paid employee in the organization?
 		Optional<Employee> highestPaidEmployeeWrapper =
-				employeeList.stream().collect(Collectors.maxBy(Comparator.comparing(Employee::getSalary)));
+				employeeList.stream().max(Comparator.comparing(Employee::getSalary));
 		Employee highestPaidEmployee =highestPaidEmployeeWrapper.get();
 		System.out.println("==================================");
         
@@ -87,35 +81,38 @@ public class EmployeeList {
 	//8. Get the details of youngest male employee in the product development department?
 		Optional<Employee> youngestMaleEmployeeInProductDevelopmentWrapper=
 				employeeList.stream()
-				.filter(e-> e.getGender()=="Male" && e.getDepartment()=="Product Development")
+				.filter(e-> Objects.equals(e.getGender(), "Male") && Objects.equals(e.getDepartment(), "Product Development"))
 				.min(Comparator.comparingInt(Employee::getAge));
-		Employee youngestMaleEmployeeInProductDevelopment =youngestMaleEmployeeInProductDevelopmentWrapper.get();
-		System.out.println("Details Of Youngest Male Employee In Product Development");
-		System.out.println("----------------------------------------------");
-		System.out.println("ID : "+youngestMaleEmployeeInProductDevelopment.getId());
-		System.out.println("Name : "+youngestMaleEmployeeInProductDevelopment.getName());
-		System.out.println("Age : "+youngestMaleEmployeeInProductDevelopment.getAge());
-		System.out.println("Year Of Joinging : "+youngestMaleEmployeeInProductDevelopment.getYearOfJoining());
-		System.out.println("Salary : "+youngestMaleEmployeeInProductDevelopment.getSalary());
-		System.out.println("-------------------------------");
+		if(youngestMaleEmployeeInProductDevelopmentWrapper.isPresent()){
+			Employee youngestMaleEmployeeInProductDevelopment =youngestMaleEmployeeInProductDevelopmentWrapper.get();
+			System.out.println("Details Of Youngest Male Employee In Product Development");
+			System.out.println("----------------------------------------------");
+			System.out.println("ID : "+youngestMaleEmployeeInProductDevelopment.getId());
+			System.out.println("Name : "+youngestMaleEmployeeInProductDevelopment.getName());
+			System.out.println("Age : "+youngestMaleEmployeeInProductDevelopment.getAge());
+			System.out.println("Year Of Joining : "+youngestMaleEmployeeInProductDevelopment.getYearOfJoining());
+			System.out.println("Salary : "+youngestMaleEmployeeInProductDevelopment.getSalary());
+			System.out.println("-------------------------------");
+		}
 	//9. Who has the most working experience in the organization?
 		Optional<Employee> seniorMostEmployeeWrapper =
-				employeeList.stream().sorted(Comparator.comparingInt(Employee::getYearOfJoining)).findFirst();
-		Employee seniorMostEmployee =seniorMostEmployeeWrapper.get();
-		System.out.println("Senior Most Employee Details :");
-		System.out.println("----------------------------");
-		System.out.println("ID : "+seniorMostEmployee.getId());
-		System.out.println("Name : "+seniorMostEmployee.getName());
-		System.out.println("Age : "+seniorMostEmployee.getAge());
-		System.out.println("Gender : "+seniorMostEmployee.getGender());
-		System.out.println("Age : "+seniorMostEmployee.getDepartment());
-		System.out.println("Year Of Joinging : "+seniorMostEmployee.getYearOfJoining());
-		System.out.println("Salary : "+seniorMostEmployee.getSalary());
-		System.out.println("-------------------------------");
-	//10. How many male and female employees are there in the sales and marketing team?
+                employeeList.stream().min(Comparator.comparingInt(Employee::getYearOfJoining));
+        Employee seniorMostEmployee = seniorMostEmployeeWrapper.get();
+        System.out.println("Senior Most Employee Details :");
+        System.out.println("----------------------------");
+        System.out.println("ID : "+seniorMostEmployee.getId());
+        System.out.println("Name : "+seniorMostEmployee.getName());
+        System.out.println("Age : "+seniorMostEmployee.getAge());
+        System.out.println("Gender : "+seniorMostEmployee.getGender());
+        System.out.println("Age : "+seniorMostEmployee.getDepartment());
+        System.out.println("Year Of Joining : "+seniorMostEmployee.getYearOfJoining());
+        System.out.println("Salary : "+seniorMostEmployee.getSalary());
+        System.out.println("-------------------------------");
+
+        //10. How many male and female employees are there in the sales and marketing team?
 		Map<String, Long> countMaleFemaleEmployeesInSalesMarketing =
 				employeeList.stream()
-				.filter(e -> e.getDepartment()=="Sales And Marketing")
+				.filter(e -> Objects.equals(e.getDepartment(), "Sales And Marketing"))
 				.collect(Collectors.groupingBy(Employee::getGender,Collectors.counting()));	
 		System.out.println(countMaleFemaleEmployeesInSalesMarketing);
 		System.out.println("-------------------------------");
